@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tonnel Threads | Bespoke Menswear Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Splash Loader -->
+  <div id="splash">
+    <div class="splash-inner">
+      <img src="assets/logo.jpg" alt="Tonnel Threads" class="splash-logo" onerror="this.style.display='none'" />
+      <p class="splash-brand">TONNEL <span>THREADS</span></p>
+      <div class="splash-line"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="#home" class="brand-link" data-tab="home">
+        <img src="assets/logo.jpg" alt="Tonnel Threads Logo" class="nav-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <span class="brand-top">TONNEL</span>
+          <span class="brand-sub">THREADS</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-btn active" data-tab="home">Home</button>
+        <button class="nav-btn" data-tab="vault">Vault</button>
+        <button class="nav-btn" data-tab="fabrics">Fabrics</button>
+        <button class="nav-btn" data-tab="inspiration">Inspiration</button>
+        <button class="nav-btn" data-tab="about">About</button>
+        <button class="nav-btn" data-tab="contact">Contact</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Theme">🌙</button>
+        <button id="measure-open-btn" class="pill-btn">📏 Fit Profile</button>
+        <button id="bag-open-btn" class="pill-btn accent">🛍️ Bag <span id="bag-count">0</span></button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="tab-home" class="tab-section active">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Checking Atelier Hours...</span>
+          </div>
+          <h1>Sharp. Tailored. <span class="crimson">Unapologetic</span> Menswear.</h1>
+          <p class="hero-sub">
+            Bespoke Nigerian &amp; Executive menswear under <strong>Tonnel Group of Companies</strong>,
+            directed by <strong>Udochukwu Goodwill Nwogu</strong>. Strictly menswear — crafted to command every room.
+          </p>
+          <div class="hero-ctas">
+            <button class="cta-primary" data-goto="vault">Explore the Vault</button>
+            <button class="cta-secondary" data-goto="fabrics">Inspect Fabrics</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>100%</strong><span>Bespoke Fit</span></div>
+            <div><strong>Men Only</strong><span>Signature Line</span></div>
+            <div><strong>Live Quote</strong><span>Instant Pricing</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=80"
+            alt="Bespoke Menswear Tailoring"
+            class="hero-photo"
+          />
+          <div class="hero-crest-card">
+            <img src="assets/logo.jpg" alt="Tonnel Threads Crest" class="hero-crest-img" onerror="this.style.display='none'" />
+            <div>
+              <span class="mini-tag">TONNEL GROUP OF COMPANIES</span>
+              <h3>Udochukwu Goodwill Nwogu</h3>
+              <p>Founder &amp; Creative Director</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-grid three-col">
+        <div class="feature-box">
+          <span class="feat-icon">🛠️</span>
+          <h3>Live Fit Configurator</h3>
+          <p>Mix styles, fabrics, collars, sleeves, and embroidery with real-time Naira pricing.</p>
+        </div>
+        <div class="feature-box">
+          <span class="feat-icon">📏</span>
+          <h3>Smart Measurement Vault</h3>
+          <p>Save your measurements once locally and attach them automatically to WhatsApp orders.</p>
+        </div>
+        <div class="feature-box">
+          <span class="feat-icon">🔍</span>
+          <h3>Lightbox Photo Inspector</h3>
+          <p>Tap any lookbook or fabric swatch to inspect cuts and textures up close.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VAULT -->
+    <section id="tab-vault" class="tab-section">
+      <div class="section-header">
+        <h2>The <span>Vault</span></h2>
+        <p>Tap any photo to inspect, or customize your silhouette in the live studio below.</p>
+      </div>
+
+      <div class="filter-bar" id="vault-filters">
+        <button class="filter-btn active" data-filter="all">All Styles</button>
+        <button class="filter-btn" data-filter="senator">Senator</button>
+        <button class="filter-btn" data-filter="agbada">Agbada</button>
+        <button class="filter-btn" data-filter="suit">Suits</button>
+        <button class="filter-btn" data-filter="shirt">Shirts</button>
+      </div>
+
+      <div class="configurator-card" id="configurator">
+        <div class="config-left">
+          <span class="mini-tag">BESPOKE STUDIO</span>
+          <h3>Build Your Fit</h3>
+          <div class="config-grid">
+            <label>Style <select id="cfg-style"></select></label>
+            <label>Fabric <select id="cfg-fabric"></select></label>
+            <label>Collar Type
+              <select id="cfg-collar">
+                <option value="Mandarin (Bishop)" data-add="0">Mandarin / Bishop (+₦0)</option>
+                <option value="Classic Point" data-add="0">Classic Point (+₦0)</option>
+                <option value="Notch Lapel" data-add="5000">Notch Lapel (+₦5,000)</option>
+                <option value="Shawl Lapel" data-add="8000">Shawl Lapel (+₦8,000)</option>
+              </select>
+            </label>
+            <label>Embroidery
+              <select id="cfg-embroidery">
+                <option value="Minimalist Clean" data-add="0">Minimalist Clean (+₦0)</option>
+                <option value="Subtle Chest Stitch" data-add="6000">Subtle Chest Stitch (+₦6,000)</option>
+                <option value="Royal Full Embroidery" data-add="18000">Royal Full Embroidery (+₦18,000)</option>
+              </select>
+            </label>
+            <label>Sleeve
+              <select id="cfg-sleeve">
+                <option value="Long Sleeve">Long Sleeve</option>
+                <option value="Short Sleeve">Short Sleeve</option>
+                <option value="Three-Quarter">Three-Quarter</option>
+              </select>
+            </label>
+            <label>Button Accent
+              <select id="cfg-button">
+                <option value="Matte Black">Matte Black</option>
+                <option value="Crimson Enamel">Crimson Enamel</option>
+                <option value="Brushed Silver">Brushed Silver</option>
+                <option value="Hidden Placket">Hidden Placket</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-right">
+          <div class="estimate-box">
+            <span>Estimated Total</span>
+            <h2 id="cfg-price">₦0</h2>
+            <p id="cfg-summary" class="muted"></p>
+          </div>
+          <div class="config-actions">
+            <button id="cfg-add-bag" class="cta-primary full">Add Custom Fit to Bag</button>
+            <button id="cfg-whatsapp" class="cta-secondary full">Order Directly on WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="vault-grid"></div>
+    </section>
+
+    <!-- FABRICS -->
+    <section id="tab-fabrics" class="tab-section">
+      <div class="section-header">
+        <h2>Premium <span>Fabrics</span></h2>
+        <p>Real textile photography with weight &amp; breathability specs. Click to load into the Vault.</p>
+      </div>
+      <div class="cards-grid" id="fabrics-grid"></div>
+    </section>
+
+    <!-- INSPIRATION -->
+    <section id="tab-inspiration" class="tab-section">
+      <div class="section-header">
+        <h2>Style <span>Inspiration</span></h2>
+        <p>Filter curated menswear palettes by occasion and vibe.</p>
+      </div>
+      <div class="filter-bar" id="inspo-filters">
+        <button class="filter-btn active" data-vibe="all">All Vibes</button>
+        <button class="filter-btn" data-vibe="wedding">Wedding / Owambe</button>
+        <button class="filter-btn" data-vibe="executive">Boardroom</button>
+        <button class="filter-btn" data-vibe="casual">Friday Drip</button>
+        <button class="filter-btn" data-vibe="traditional">Royal Traditional</button>
+      </div>
+      <div class="cards-grid" id="inspo-grid"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="tab-about" class="tab-section">
+      <div class="section-header">
+        <h2>About <span>Tonnel Threads</span></h2>
+        <p>Heritage tailoring built for modern men.</p>
+      </div>
+      <div class="about-layout">
+        <div class="about-card">
+          <h3>The House</h3>
+          <p>
+            <strong>Tonnel Threads</strong> operates under the <strong>Tonnel Group of Companies</strong>,
+            owned and directed by <strong>Udochukwu Goodwill Nwogu</strong> (the second son). For now, the brand
+            focuses exclusively on <strong>menswear</strong> — delivering sharp cuts, breathable weaves, and
+            unmistakable crimson-and-obsidian presence.
+          </p>
+        </div>
+        <div class="about-card highlight">
+          <h3>Quick Facts</h3>
+          <ul class="clean-list">
+            <li><strong>Group:</strong> Tonnel Group of Companies</li>
+            <li><strong>Owner:</strong> Udochukwu Goodwill Nwogu</li>
+            <li><strong>Category:</strong> Menswear Only</li>
+            <li><strong>Colors:</strong> Crimson Red, Obsidian Black, Gold &amp; White</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="tab-contact" class="tab-section">
+      <div class="section-header">
+        <h2>Contact <span>Us</span></h2>
+        <p>Connect via WhatsApp, Instagram, or Facebook.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-card">
+          <h3>Official Channels</h3>
+          <div class="social-cards">
+            <a id="link-whatsapp" href="#" target="_blank" rel="noopener" class="social-tile">
+              <span>💬</span><div><strong>WhatsApp</strong><small>Orders, fittings &amp; manifests</small></div>
+            </a>
+            <a id="link-instagram" href="#" target="_blank" rel="noopener" class="social-tile">
+              <span>📸</span><div><strong>Instagram</strong><small>Lookbooks &amp; drops</small></div>
+            </a>
+            <a id="link-facebook" href="#" target="_blank" rel="noopener" class="social-tile">
+              <span>📘</span><div><strong>Facebook</strong><small>Community &amp; updates</small></div>
+            </a>
+          </div>
+        </div>
+        <form class="contact-card" id="contact-form">
+          <h3>Quick Inquiry</h3>
+          <label>Name <input type="text" id="inq-name" required placeholder="Your full name" /></label>
+          <label>Occasion <input type="text" id="inq-event" required placeholder="Wedding, Executive, Agbada..." /></label>
+          <label>Message <textarea id="inq-msg" rows="4" required placeholder="Tell us what you need..."></textarea></label>
+          <button type="submit" class="cta-primary full">Send via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Dock -->
+  <div class="floating-dock">
+    <a id="dock-wa" href="#" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+    <a id="dock-ig" href="#" target="_blank" rel="noopener" title="Instagram">📸</a>
+    <a id="dock-fb" href="#" target="_blank" rel="noopener" title="Facebook">📘</a>
+  </div>
+
+  <!-- Measurement Modal -->
+  <div class="modal" id="measure-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📏 Smart Measurement Vault</h3>
+        <button class="icon-btn" id="measure-close">✕</button>
+      </div>
+      <form id="measure-form" class="config-grid">
+        <label>Chest <input type="text" id="m-chest" placeholder='40"' /></label>
+        <label>Waist <input type="text" id="m-waist" placeholder='34"' /></label>
+        <label>Shoulder <input type="text" id="m-shoulder" placeholder='18"' /></label>
+        <label>Sleeve <input type="text" id="m-sleeve" placeholder='25"' /></label>
+        <label>Neck <input type="text" id="m-neck" placeholder='16"' /></label>
+        <label>Trouser Length <input type="text" id="m-trouser" placeholder='42"' /></label>
+        <label>Thigh <input type="text" id="m-thigh" placeholder='24"' /></label>
+        <label>Hip <input type="text" id="m-hip" placeholder='41"' /></label>
+        <div class="modal-actions-row">
+          <button type="submit" class="cta-primary">Save Profile</button>
+          <button type="button" id="measure-clear" class="cta-secondary">Clear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bag Modal -->
+  <div class="modal" id="bag-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🛍️ Wardrobe Bag</h3>
+        <button class="icon-btn" id="bag-close">✕</button>
+      </div>
+      <div id="bag-items" class="bag-items"></div>
+      <div class="bag-footer">
+        <div class="bag-total"><span>Total Estimate</span><strong id="bag-total">₦0</strong></div>
+        <div class="modal-actions-row">
+          <button id="bag-checkout" class="cta-primary">Order via WhatsApp</button>
+          <button id="bag-clear" class="cta-secondary">Clear Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="lightbox-modal">
+    <div class="modal-box lightbox-box">
+      <div class="modal-head">
+        <h3 id="lb-title">Preview</h3>
+        <button class="icon-btn" id="lb-close">✕</button>
+      </div>
+      <img id="lb-img" src="" alt="Preview" class="lightbox-img" />
+      <p id="lb-caption" class="muted"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> <strong>Tonnel Threads</strong> — Tonnel Group of Companies.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
