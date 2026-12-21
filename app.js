@@ -1,541 +1,548 @@
+/* =========================================================
+   TONNEL THREADS — BESPOKE MENSWEAR ATELIER
+   PART 1 OF 2: Config, Data, Helpers, Init, Theme & Navigation
+   SWAP YOUR REAL NUMBER & SOCIAL LINKS HERE 👇
+========================================================= */
+const CONFIG = {
+  whatsappNumber: "2340000000000",
+  instagramUrl: "https://instagram.com/your_username",
+  facebookUrl: "https://facebook.com/your_page",
+  brandName: "Tonnel Threads"
+};
+
+const FALLBACK_IMG =
+  "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80";
+
+const VAULT_STYLES = [
+  {
+    id: "senator-royal",
+    name: "Imperial Senator Set",
+    cat: "senator",
+    basePrice: 45000,
+    img: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80",
+    desc: "Structured tunic & tailored trousers built for clean posture."
+  },
+  {
+    id: "agbada-grand",
+    name: "Sovereign 3-Piece Agbada",
+    cat: "agbada",
+    basePrice: 95000,
+    img: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=800&q=80",
+    desc: "Commanding drape with precision chest stitching."
+  },
+  {
+    id: "suit-exec",
+    name: "Savile Two-Piece Suit",
+    cat: "suit",
+    basePrice: 120000,
+    img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80",
+    desc: "Boardroom silhouette with breathable lining and sharp lapels."
+  },
+  {
+    id: "shirt-tailor",
+    name: "Atelier Long-Sleeve Shirt",
+    cat: "shirt",
+    basePrice: 25000,
+    img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+    desc: "Crisp tailoring for blazers, smart casual, or evening drip."
+  }
+];
+
+const FABRICS = [
+  {
+    id: "cashmere-180",
+    name: "Italian Cashmere 180s",
+    addPrice: 15000,
+    weight: "Medium",
+    breath: "High",
+    vibe: "Boardroom",
+    img: "https://images.unsplash.com/photo-1558171813-4c088753af8f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "atiku-luxe",
+    name: "Premium Atiku Cotton",
+    addPrice: 8000,
+    weight: "Light",
+    breath: "Very High",
+    vibe: "Owambe",
+    img: "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "wool-blend",
+    name: "Merino Wool Blend",
+    addPrice: 22000,
+    weight: "Structured",
+    breath: "Medium",
+    vibe: "Suits",
+    img: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "linen-gold",
+    name: "Pure Irish Linen",
+    addPrice: 12000,
+    weight: "Light",
+    breath: "Max",
+    vibe: "Friday Drip",
+    img: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80"
+  }
+];
+
+const INSPIRATIONS = [
+  {
+    title: "Crimson & Obsidian Groom",
+    vibe: "wedding",
+    img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+    tip: "Imperial Senator in Cashmere 180s with hidden placket."
+  },
+  {
+    title: "Boardroom Authority",
+    vibe: "executive",
+    img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80",
+    tip: "Savile Two-Piece Suit in Merino Wool Blend."
+  },
+  {
+    title: "Soft-Life Friday",
+    vibe: "casual",
+    img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+    tip: "Short-sleeve Atelier Shirt in Pure Irish Linen."
+  },
+  {
+    title: "Royal Owambe Entrance",
+    vibe: "traditional",
+    img: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=800&q=80",
+    tip: "Sovereign 3-Piece Agbada with royal chest stitch."
+  }
+];
+
+/* ---------- Helpers ---------- */
+const naira = (n) => "₦" + Number(n).toLocaleString("en-NG");
+let bag = JSON.parse(localStorage.getItem("tt_bag") || "[]");
+let measurements = JSON.parse(localStorage.getItem("tt_measurements") || "{}");
+
+function showToast(text) {
+  const wrap = document.getElementById("toast-container");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = text;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+
+const waUrl = (text) =>
+  `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+const measSummary = () => {
+  const items = Object.entries(measurements).filter(([, v]) => v && v.trim());
+  return items.length
+    ? "Measurements:\n" + items.map(([k, v]) => `• ${k}: ${v}`).join("\n")
+    : "Measurements: To be confirmed";
+};
+
+/* ---------- Init Links, Splash & Scroll ---------- */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const defaultWa = waUrl(
+  `Hello ${CONFIG.brandName}, I'd like to inquire about menswear.`
+);
+["link-whatsapp", "dock-wa"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) el.href = defaultWa;
+});
+["link-instagram", "dock-ig"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) el.href = CONFIG.instagramUrl;
+});
+["link-facebook", "dock-fb"].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) el.href = CONFIG.facebookUrl;
+});
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const splash = document.getElementById("splash");
+    if (splash) splash.classList.add("hide");
+  }, 750);
+});
+
+window.addEventListener("scroll", () => {
+  const d = document.documentElement;
+  const pct = (d.scrollTop / (d.scrollHeight - d.clientHeight || 1)) * 100;
+  document.getElementById("scroll-progress").style.width = `${pct}%`;
+});
+
+/* ---------- WAT Atelier Hours ---------- */
 (() => {
-  const SESSION_KEY = "tonnel_gen_session";
-  const CUSTOM_BRANDS_KEY = "tonnel_custom_brands";
+  const hr = Number(
+    new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      hour12: false,
+      timeZone: "Africa/Lagos"
+    }).format(new Date())
+  );
+  const open = hr >= 8 && hr < 19;
+  document.getElementById("status-text").textContent = open
+    ? "Atelier Open Now (WAT)"
+    : "Closed — Taking Orders for Tomorrow";
+  document.getElementById("status-dot").classList.toggle("closed", !open);
+})();
 
-  const state = {
-    user: null,
-    vaultTab: "proposal",
-    docs: [],
-    currentDoc: null,
-    columns: ["Item", "Unit", "Price"],
-    rows: [{ Item: "", Unit: 1, Price: 0 }],
-    signatureDataUrl: ""
+/* ---------- Theme Toggle ---------- */
+const themeBtn = document.getElementById("theme-toggle");
+const initTheme = localStorage.getItem("tt_theme") || "light";
+document.documentElement.setAttribute("data-theme", initTheme);
+themeBtn.textContent = initTheme === "light" ? "🌙" : "☀️";
+
+themeBtn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("tt_theme", next);
+  themeBtn.textContent = next === "light" ? "🌙" : "☀️";
+  showToast(`Switched to ${next} atelier mode`);
+});
+
+/* ---------- Tab Navigation ---------- */
+function switchTab(tab) {
+  document.querySelectorAll(".tab-section").forEach((s) => {
+    s.classList.remove("active");
+  });
+  const target = document.getElementById(`tab-${tab}`);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  document.getElementById("main-nav").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-tab], [data-goto]").forEach((el) => {
+  el.addEventListener("click", (e) => {
+    e.preventDefault();
+    switchTab(el.dataset.tab || el.dataset.goto);
+  });
+});
+
+document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+  document.getElementById("main-nav").classList.toggle("open");
+});
+/* =========================================================
+   TONNEL THREADS — PART 2 OF 2
+   3D Tilt, Lightbox, Configurator, Renders, Bag, Measurements & Contact
+========================================================= */
+
+/* ---------- 3D Tilt + Lightbox ---------- */
+function attachCardEffects() {
+  document.querySelectorAll(".item-card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
+const lbModal = document.getElementById("lightbox-modal");
+window.openLightbox = (title, img, caption) => {
+  document.getElementById("lb-title").textContent = title;
+  document.getElementById("lb-img").src = img;
+  document.getElementById("lb-caption").textContent = caption;
+  lbModal.classList.add("open");
+};
+
+document.getElementById("lb-close").addEventListener("click", () => {
+  lbModal.classList.remove("open");
+});
+lbModal.addEventListener("click", (e) => {
+  if (e.target === lbModal) lbModal.classList.remove("open");
+});
+
+/* ---------- Bespoke Fit Configurator ---------- */
+const cfgStyle = document.getElementById("cfg-style");
+const cfgFabric = document.getElementById("cfg-fabric");
+const cfgCollar = document.getElementById("cfg-collar");
+const cfgEmb = document.getElementById("cfg-embroidery");
+const cfgSleeve = document.getElementById("cfg-sleeve");
+const cfgButton = document.getElementById("cfg-button");
+
+cfgStyle.innerHTML = VAULT_STYLES.map(
+  (s) => `<option value="${s.id}">${s.name} (${naira(s.basePrice)})</option>`
+).join("");
+
+cfgFabric.innerHTML = FABRICS.map(
+  (f) => `<option value="${f.id}">${f.name} (+${naira(f.addPrice)})</option>`
+).join("");
+
+function buildQuote() {
+  const s = VAULT_STYLES.find((x) => x.id === cfgStyle.value);
+  const f = FABRICS.find((x) => x.id === cfgFabric.value);
+  const collarAdd = Number(cfgCollar.selectedOptions[0].dataset.add || 0);
+  const embAdd = Number(cfgEmb.selectedOptions[0].dataset.add || 0);
+
+  return {
+    title: `${s.name} — ${f.name}`,
+    details: `${cfgCollar.value} • ${cfgEmb.value} • ${cfgSleeve.value} • ${cfgButton.value}`,
+    price: s.basePrice + f.addPrice + collarAdd + embAdd
   };
+}
 
-  const $ = (id) => document.getElementById(id);
+function refreshQuote() {
+  const q = buildQuote();
+  document.getElementById("cfg-price").textContent = naira(q.price);
+  document.getElementById("cfg-summary").textContent = q.details;
+}
 
-  function loadCustomBrands() {
-    try {
-      const extra = JSON.parse(localStorage.getItem(CUSTOM_BRANDS_KEY) || "{}");
-      Object.assign(TONNEL_CONFIG.brands, extra);
-    } catch {}
+[cfgStyle, cfgFabric, cfgCollar, cfgEmb, cfgSleeve, cfgButton].forEach((el) => {
+  el.addEventListener("change", refreshQuote);
+});
+refreshQuote();
+
+document.getElementById("cfg-add-bag").addEventListener("click", () => {
+  bag.push(buildQuote());
+  saveBag();
+  showToast("Added custom fit to Wardrobe Bag");
+});
+
+document.getElementById("cfg-whatsapp").addEventListener("click", () => {
+  const q = buildQuote();
+  const msg =
+    `Hello ${CONFIG.brandName}!\n` +
+    `Order: ${q.title}\n` +
+    `Specs: ${q.details}\n` +
+    `Estimate: ${naira(q.price)}\n\n` +
+    `${measSummary()}`;
+  window.open(waUrl(msg), "_blank");
+});
+
+/* ---------- Vault Grid Render ---------- */
+function renderVault(filter = "all") {
+  const list =
+    filter === "all"
+      ? VAULT_STYLES
+      : VAULT_STYLES.filter((s) => s.cat === filter);
+
+  document.getElementById("vault-grid").innerHTML = list
+    .map(
+      (s) => `
+    <article class="item-card">
+      <div class="item-img-wrap" onclick="openLightbox('${s.name}','${s.img}','${s.desc}')">
+        <span class="item-badge">${s.cat}</span>
+        <img src="${s.img}" alt="${s.name}" onerror="this.src='${FALLBACK_IMG}'" />
+      </div>
+      <div class="item-body">
+        <h3>${s.name}</h3>
+        <p class="muted">${s.desc}</p>
+        <div class="item-price">From ${naira(s.basePrice)}</div>
+        <button class="cta-secondary full" onclick="pickStyle('${s.id}')">Customize</button>
+      </div>
+    </article>`
+    )
+    .join("");
+  attachCardEffects();
+}
+
+window.pickStyle = (id) => {
+  cfgStyle.value = id;
+  refreshQuote();
+  document.getElementById("configurator").scrollIntoView({ behavior: "smooth" });
+};
+
+document.querySelectorAll("#vault-filters .filter-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    document
+      .querySelectorAll("#vault-filters .filter-btn")
+      .forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    renderVault(b.dataset.filter);
+  });
+});
+renderVault();
+
+/* ---------- Fabrics Grid Render ---------- */
+document.getElementById("fabrics-grid").innerHTML = FABRICS.map(
+  (f) => `
+  <article class="item-card">
+    <div class="item-img-wrap" onclick="openLightbox('${f.name}','${f.img}','Weight: ${f.weight} • Breathability: ${f.breath}')">
+      <span class="item-badge">${f.vibe}</span>
+      <img src="${f.img}" alt="${f.name}" onerror="this.src='${FALLBACK_IMG}'" />
+    </div>
+    <div class="item-body">
+      <h3>${f.name}</h3>
+      <div class="tag-row">
+        <span class="tag">${f.weight}</span>
+        <span class="tag">${f.breath} Breath</span>
+      </div>
+      <div class="item-price">+${naira(f.addPrice)}</div>
+      <button class="cta-primary full" onclick="pickFabric('${f.id}')">Use in Vault</button>
+    </div>
+  </article>`
+).join("");
+
+window.pickFabric = (id) => {
+  cfgFabric.value = id;
+  refreshQuote();
+  switchTab("vault");
+};
+
+/* ---------- Inspiration Grid Render ---------- */
+function renderInspo(vibe = "all") {
+  const list =
+    vibe === "all"
+      ? INSPIRATIONS
+      : INSPIRATIONS.filter((i) => i.vibe === vibe);
+
+  document.getElementById("inspo-grid").innerHTML = list
+    .map(
+      (i) => `
+    <article class="item-card">
+      <div class="item-img-wrap" onclick="openLightbox('${i.title}','${i.img}','${i.tip}')">
+        <span class="item-badge">${i.vibe}</span>
+        <img src="${i.img}" alt="${i.title}" onerror="this.src='${FALLBACK_IMG}'" />
+      </div>
+      <div class="item-body">
+        <h3>${i.title}</h3>
+        <p class="muted">${i.tip}</p>
+      </div>
+    </article>`
+    )
+    .join("");
+  attachCardEffects();
+}
+
+document.querySelectorAll("#inspo-filters .filter-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    document
+      .querySelectorAll("#inspo-filters .filter-btn")
+      .forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    renderInspo(b.dataset.vibe);
+  });
+});
+renderInspo();
+
+/* ---------- Wardrobe Bag Drawer ---------- */
+const bagModal = document.getElementById("bag-modal");
+
+function saveBag() {
+  localStorage.setItem("tt_bag", JSON.stringify(bag));
+  document.getElementById("bag-count").textContent = bag.length;
+  renderBag();
+}
+
+function renderBag() {
+  const box = document.getElementById("bag-items");
+  if (!bag.length) {
+    box.innerHTML = `<p class="muted">Bag is empty. Customize a piece in the Vault.</p>`;
+    document.getElementById("bag-total").textContent = naira(0);
+    return;
   }
 
-  function renderBrandSelect() {
-    const select = $("company-select");
-    select.innerHTML = "";
-    Object.values(TONNEL_CONFIG.brands).forEach((b) => {
-      const opt = document.createElement("option");
-      opt.value = b.id;
-      opt.textContent = b.name;
-      select.appendChild(opt);
-    });
-  }
+  box.innerHTML = bag
+    .map(
+      (item, i) => `
+    <div class="bag-row">
+      <div>
+        <strong>${item.title}</strong>
+        <div class="muted" style="font-size:.8rem">${item.details}</div>
+        <div class="item-price">${naira(item.price)}</div>
+      </div>
+      <button class="icon-btn" onclick="removeBag(${i})">🗑️</button>
+    </div>`
+    )
+    .join("");
 
-  function makeNewDoc(type = "proposal") {
-    const brandId = $("company-select").value || "tonnel_tech";
-    const brand = TONNEL_CONFIG.brands[brandId];
-    const stamp = Date.now().toString().slice(-4);
-    return {
-      id: `doc_${Date.now()}`,
-      type,
-      brandId,
-      customName: `Untitled ${type === "proposal" ? "Proposal" : "Invoice"}`,
-      ref: `${brand.code}-${type === "proposal" ? "PROP" : "INV"}-2026-${stamp}`,
-      date: new Date().toISOString().slice(0, 10),
-      dueDate: "",
-      clientName: "",
-      clientContact: "",
-      clientAddress: "",
-      proposalTitle: "",
-      proposalBody: "",
-      currency: "₦",
-      taxRate: 0,
-      discount: 0,
-      notes: "",
-      stamp: "none",
-      signatory: brand.defaultSignatory,
-      showQR: true,
-      columns: ["Item", "Unit", "Price"],
-      rows: [{ Item: "", Unit: 1, Price: 0 }],
-      signatureDataUrl: ""
-    };
-  }
+  const totalVal = bag.reduce((s, x) => s + x.price, 0);
+  document.getElementById("bag-total").textContent = naira(totalVal);
+}
 
-  function applyDocToForm(doc) {
-    state.currentDoc = doc;
-    state.columns = [...(doc.columns || ["Item", "Unit", "Price"])];
-    state.rows = (doc.rows && doc.rows.length) ? doc.rows.map((r) => ({ ...r })) : [{ Item: "", Unit: 1, Price: 0 }];
-    state.signatureDataUrl = doc.signatureDataUrl || "";
+window.removeBag = (i) => {
+  bag.splice(i, 1);
+  saveBag();
+};
 
-    $("doc-custom-name").value = doc.customName || "";
-    $("company-select").value = doc.brandId || "tonnel_tech";
-    $("doc-ref").value = doc.ref || "";
-    $("doc-date").value = doc.date || "";
-    $("client-name").value = doc.clientName || "";
-    $("client-contact").value = doc.clientContact || "";
-    $("client-address").value = doc.clientAddress || "";
-    $("proposal-title").value = doc.proposalTitle || "";
-    $("proposal-body").value = doc.proposalBody || "";
-    $("currency-select").value = doc.currency || "₦";
-    $("invoice-tax").value = doc.taxRate ?? 0;
-    $("invoice-discount").value = doc.discount ?? 0;
-    $("invoice-due").value = doc.dueDate || "";
-    $("invoice-notes").value = doc.notes || "";
-    $("stamp-select").value = doc.stamp || "none";
-    $("signatory-name").value = doc.signatory || "";
-    $("toggle-qr").checked = doc.showQR !== false;
+document.getElementById("bag-open-btn").addEventListener("click", () => {
+  renderBag();
+  bagModal.classList.add("open");
+});
 
-    setMode(doc.type || "proposal");
-    renderEditorTable();
-    drawSignatureFromData(state.signatureDataUrl);
-    renderPreview();
-  }
+document.getElementById("bag-close").addEventListener("click", () => {
+  bagModal.classList.remove("open");
+});
 
-  function collectFormToDoc() {
-    const d = state.currentDoc || makeNewDoc("proposal");
-    d.type = document.querySelector(".mode-btn.active")?.dataset.mode || "proposal";
-    d.brandId = $("company-select").value;
-    d.customName = $("doc-custom-name").value.trim() || "Untitled Document";
-    d.ref = $("doc-ref").value.trim();
-    d.date = $("doc-date").value;
-    d.dueDate = $("invoice-due").value;
-    d.clientName = $("client-name").value.trim();
-    d.clientContact = $("client-contact").value.trim();
-    d.clientAddress = $("client-address").value.trim();
-    d.proposalTitle = $("proposal-title").value.trim();
-    d.proposalBody = $("proposal-body").value;
-    d.currency = $("currency-select").value;
-    d.taxRate = parseFloat($("invoice-tax").value) || 0;
-    d.discount = parseFloat($("invoice-discount").value) || 0;
-    d.notes = $("invoice-notes").value;
-    d.stamp = $("stamp-select").value;
-    d.signatory = $("signatory-name").value.trim();
-    d.showQR = $("toggle-qr").checked;
-    d.columns = [...state.columns];
-    d.rows = state.rows.map((r) => ({ ...r }));
-    d.signatureDataUrl = state.signatureDataUrl;
-    state.currentDoc = d;
-    return d;
-  }
+document.getElementById("bag-clear").addEventListener("click", () => {
+  bag = [];
+  saveBag();
+  showToast("Bag cleared");
+});
 
-  function setMode(mode) {
-    document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
-    $("proposal-editor").classList.toggle("hidden", mode !== "proposal");
-    $("invoice-editor").classList.toggle("hidden", mode !== "invoice");
-    $("prev-proposal-view").classList.toggle("hidden", mode !== "proposal");
-    $("prev-invoice-view").classList.toggle("hidden", mode !== "invoice");
-    $("prev-due-wrap").classList.toggle("hidden", mode !== "invoice");
-    $("prev-doc-type").textContent = mode.toUpperCase();
-  }
+document.getElementById("bag-checkout").addEventListener("click", () => {
+  if (!bag.length) return showToast("Your bag is empty");
+  const lines = bag
+    .map((x, i) => `${i + 1}. ${x.title} (${naira(x.price)}) — ${x.details}`)
+    .join("\n");
+  const total = naira(bag.reduce((s, x) => s + x.price, 0));
+  const msg =
+    `Hello ${CONFIG.brandName}! Wardrobe Bag Order:\n\n` +
+    `${lines}\n\nTotal: ${total}\n\n${measSummary()}`;
+  window.open(waUrl(msg), "_blank");
+});
+saveBag();
 
-  function renderEditorTable() {
-    const thead = $("editor-invoice-table").querySelector("thead");
-    const tbody = $("editor-invoice-table").querySelector("tbody");
+/* ---------- Smart Measurement Vault ---------- */
+const mModal = document.getElementById("measure-modal");
+const mFields = [
+  "chest",
+  "waist",
+  "shoulder",
+  "sleeve",
+  "neck",
+  "trouser",
+  "thigh",
+  "hip"
+];
 
-    thead.innerHTML = `<tr>${state.columns.map((c) => `<th>${c}</th>`).join("")}<th>Del</th></tr>`;
-    tbody.innerHTML = "";
+document.getElementById("measure-open-btn").addEventListener("click", () => {
+  mFields.forEach((f) => {
+    document.getElementById(`m-${f}`).value = measurements[f] || "";
+  });
+  mModal.classList.add("open");
+});
 
-    state.rows.forEach((row, rIdx) => {
-      const tr = document.createElement("tr");
-      state.columns.forEach((col) => {
-        const td = document.createElement("td");
-        const input = document.createElement("input");
-        const isNum = /unit|price|qty|amount|total/i.test(col);
-        input.type = isNum ? "number" : "text";
-        input.value = row[col] ?? (isNum ? 0 : "");
-        input.addEventListener("input", () => {
-          state.rows[rIdx][col] = isNum ? (parseFloat(input.value) || 0) : input.value;
-          renderPreview();
-        });
-        td.appendChild(input);
-        tr.appendChild(td);
-      });
+document.getElementById("measure-close").addEventListener("click", () => {
+  mModal.classList.remove("open");
+});
 
-      const delTd = document.createElement("td");
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "btn btn-outline btn-sm";
-      delBtn.textContent = "×";
-      delBtn.onclick = () => {
-        if (state.rows.length > 1) {
-          state.rows.splice(rIdx, 1);
-          renderEditorTable();
-          renderPreview();
-        }
-      };
-      delTd.appendChild(delBtn);
-      tr.appendChild(delTd);
-      tbody.appendChild(tr);
-    });
-  }
+document.getElementById("measure-clear").addEventListener("click", () => {
+  measurements = {};
+  localStorage.removeItem("tt_measurements");
+  mFields.forEach((f) => {
+    document.getElementById(`m-${f}`).value = "";
+  });
+  showToast("Measurements cleared");
+});
 
-  function formatMoney(num, cur) {
-    return `${cur}${Number(num || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  }
+document.getElementById("measure-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  mFields.forEach((f) => {
+    measurements[f] = document.getElementById(`m-${f}`).value.trim();
+  });
+  localStorage.setItem("tt_measurements", JSON.stringify(measurements));
+  mModal.classList.remove("open");
+  showToast("Measurement profile saved");
+});
 
-  function renderPreview() {
-    const d = collectFormToDoc();
-    const brand = TONNEL_CONFIG.brands[d.brandId] || Object.values(TONNEL_CONFIG.brands)[0];
-
-    $("lh-logo").src = brand.logo || "";
-    $("lh-brand-name").textContent = brand.name;
-    $("lh-tagline").textContent = brand.tagline;
-    $("lh-contacts").textContent = `${brand.phone} • ${brand.email} • ${brand.socials}`;
-    $("lh-bottom-bar").textContent = `${brand.name} (Tonnel Group of Companies) • ${brand.address}`;
-
-    $("prev-client-name").textContent = d.clientName || "Client Name";
-    $("prev-client-contact").textContent = d.clientContact || "";
-    $("prev-client-address").textContent = d.clientAddress || "";
-    $("prev-ref").textContent = d.ref || "-";
-    $("prev-date").textContent = d.date || "-";
-    $("prev-due").textContent = d.dueDate || "-";
-
-    $("prev-proposal-title").textContent = d.proposalTitle || "Proposal Title";
-    $("prev-proposal-content").textContent = d.proposalBody || "Your proposal content will appear here...";
-
-    // Invoice table preview
-    const pHead = $("prev-invoice-table").querySelector("thead");
-    const pBody = $("prev-invoice-table").querySelector("tbody");
-    pHead.innerHTML = `<tr>${state.columns.map((c) => `<th>${c}</th>`).join("")}<th>Total</th></tr>`;
-    pBody.innerHTML = "";
-
-    let subtotal = 0;
-    state.rows.forEach((row) => {
-      const unit = parseFloat(row.Unit) || 0;
-      const price = parseFloat(row.Price) || 0;
-      const lineTotal = unit * price;
-      subtotal += lineTotal;
-      const cells = state.columns.map((c) => `<td>${row[c] ?? ""}</td>`).join("");
-      pBody.innerHTML += `<tr>${cells}<td>${formatMoney(lineTotal, d.currency)}</td></tr>`;
-    });
-
-    const taxAmt = subtotal * (d.taxRate / 100);
-    const grandTotal = Math.max(0, subtotal + taxAmt - d.discount);
-    $("prev-subtotal").textContent = formatMoney(subtotal, d.currency);
-    $("prev-tax").textContent = formatMoney(taxAmt, d.currency);
-    $("prev-discount").textContent = `-${formatMoney(d.discount, d.currency)}`;
-    $("prev-grand-total").textContent = formatMoney(grandTotal, d.currency);
-    $("prev-notes").textContent = d.notes || "Thank you for doing business with Tonnel Group of Companies.";
-
-    // Watermark / Official Seal
-    const stampEl = $("prev-stamp");
-    stampEl.classList.remove("wm-tonnel", "wm-paid", "wm-approved", "wm-pending");
-
-    if (d.stamp && d.stamp !== "none") {
-      if (d.stamp === "OFFICIAL SEAL") {
-        stampEl.textContent = "TONNEL";
-        stampEl.classList.add("wm-tonnel");
-      } else {
-        stampEl.textContent = d.stamp;
-        if (d.stamp === "PAID") stampEl.classList.add("wm-paid");
-        if (d.stamp === "APPROVED") stampEl.classList.add("wm-approved");
-        if (d.stamp === "PENDING") stampEl.classList.add("wm-pending");
-      }
-      stampEl.classList.remove("hidden");
-    } else {
-      stampEl.classList.add("hidden");
-    }
-
-    // Signature
-    $("prev-signatory").textContent = d.signatory || brand.defaultSignatory;
-    $("prev-sig-brand").textContent = brand.name;
-    const sigImg = $("prev-sig-img");
-    if (state.signatureDataUrl) {
-      sigImg.src = state.signatureDataUrl;
-      sigImg.classList.remove("hidden");
-    } else {
-      sigImg.classList.add("hidden");
-    }
-
-    // QR Code
-    const qrWrap = $("prev-qr-wrap");
-    const qrBox = $("qrcode");
-    qrWrap.classList.toggle("hidden", !d.showQR);
-    if (d.showQR && window.QRCode) {
-      qrBox.innerHTML = "";
-      new QRCode(qrBox, {
-        text: `${brand.name}|${d.ref}|${d.clientName}`,
-        width: 68,
-        height: 68
-      });
-    }
-  }
-
-  function renderVault() {
-    const query = $("vault-search-input").value.trim().toLowerCase();
-    const list = $("vault-list");
-    list.innerHTML = "";
-
-    const filtered = state.docs
-      .filter((d) => d.type === state.vaultTab)
-      .filter((d) => !query || (d.customName || "").toLowerCase().includes(query) || (d.clientName || "").toLowerCase().includes(query))
-      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-
-    if (!filtered.length) {
-      list.innerHTML = `<div style="font-size:0.8rem;color:#e5d5c8;padding:8px;">No saved ${state.vaultTab}s yet.</div>`;
-      return;
-    }
-
-    filtered.forEach((doc) => {
-      const item = document.createElement("div");
-      item.className = "vault-item";
-      item.innerHTML = `
-        <div class="vault-item-title">${doc.customName}</div>
-        <div class="vault-item-meta"><span>${doc.ref || ""}</span><span>${doc.date || ""}</span></div>
-        <div class="vault-item-actions">
-          <button class="vault-mini-btn open-btn">Open</button>
-          <button class="vault-mini-btn del-btn">Delete</button>
-        </div>
-      `;
-      item.querySelector(".open-btn").onclick = () => {
-        applyDocToForm(doc);
-        $("sidebar").classList.remove("open");
-      };
-      item.querySelector(".del-btn").onclick = async (e) => {
-        e.stopPropagation();
-        await TonnelDB.deleteDocument(state.user.email, doc.id);
-        state.docs = state.docs.filter((x) => x.id !== doc.id);
-        renderVault();
-      };
-      list.appendChild(item);
-    });
-  }
-
-  // Signature Pad
-  function initSignaturePad() {
-    const canvas = $("signature-pad");
-    const ctx = canvas.getContext("2d");
-    let drawing = false;
-
-    const getPos = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const src = e.touches ? e.touches[0] : e;
-      return {
-        x: (src.clientX - rect.left) * (canvas.width / rect.width),
-        y: (src.clientY - rect.top) * (canvas.height / rect.height)
-      };
-    };
-
-    const start = (e) => {
-      drawing = true;
-      const p = getPos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-    };
-    const move = (e) => {
-      if (!drawing) return;
-      e.preventDefault();
-      const p = getPos(e);
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = "round";
-      ctx.strokeStyle = "#2b160d";
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    };
-    const end = () => {
-      if (!drawing) return;
-      drawing = false;
-      state.signatureDataUrl = canvas.toDataURL("image/png");
-      renderPreview();
-    };
-
-    canvas.addEventListener("mousedown", start);
-    canvas.addEventListener("mousemove", move);
-    window.addEventListener("mouseup", end);
-    canvas.addEventListener("touchstart", start, { passive: false });
-    canvas.addEventListener("touchmove", move, { passive: false });
-    window.addEventListener("touchend", end);
-
-    $("clear-sig-btn").onclick = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      state.signatureDataUrl = "";
-      renderPreview();
-    };
-  }
-
-  function drawSignatureFromData(dataUrl) {
-    const canvas = $("signature-pad");
-    const ctx = canvas.getContext("2d");
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (!dataUrl) return;
-    const img = new Image();
-    img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    img.src = dataUrl;
-  }
-
-  async function enterApp(user) {
-    state.user = user;
-    sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
-    $("login-screen").classList.add("hidden");
-    $("app-shell").classList.remove("hidden");
-    $("user-email").textContent = user.email;
-    $("user-role").textContent = user.role;
-    $("user-avatar").textContent = (user.name || user.email)[0].toUpperCase();
-
-    state.docs = await TonnelDB.loadDocuments(user.email);
-    renderVault();
-    applyDocToForm(makeNewDoc("proposal"));
-  }
-
-  function bindEvents() {
-    $("login-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = $("login-email").value.trim().toLowerCase();
-      const pass = $("login-password").value;
-      const match = TONNEL_CONFIG.authorizedUsers.find(
-        (u) => u.email.toLowerCase() === email && u.passwordHash === pass
-      );
-      if (!match) {
-        $("login-error").textContent = "Invalid credentials. Only authorized Tonnel accounts can log in.";
-        $("login-error").classList.remove("hidden");
-        return;
-      }
-      $("login-error").classList.add("hidden");
-      await enterApp(match);
-    });
-
-    $("logout-btn").onclick = () => {
-      sessionStorage.removeItem(SESSION_KEY);
-      location.reload();
-    };
-
-    $("open-sidebar-btn").onclick = () => $("sidebar").classList.add("open");
-    $("close-sidebar-btn").onclick = () => $("sidebar").classList.remove("open");
-
-    document.querySelectorAll(".vault-tab").forEach((tab) => {
-      tab.onclick = () => {
-        document.querySelectorAll(".vault-tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        state.vaultTab = tab.dataset.tab;
-        renderVault();
-      };
-    });
-
-    $("vault-search-input").oninput = renderVault;
-
-    $("new-doc-btn").onclick = () => applyDocToForm(makeNewDoc(state.vaultTab));
-
-    document.querySelectorAll(".mode-btn").forEach((btn) => {
-      btn.onclick = () => {
-        setMode(btn.dataset.mode);
-        renderPreview();
-      };
-    });
-
-    // Mobile editor/preview switcher
-    document.querySelectorAll(".switch-btn").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll(".switch-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const view = btn.dataset.view;
-        $("editor-panel").classList.toggle("hidden", view !== "editor");
-        $("preview-panel").classList.toggle("hidden", view !== "preview");
-      };
-    });
-
-    // Live inputs
-    [
-      "doc-custom-name", "company-select", "doc-ref", "doc-date", "client-name",
-      "client-contact", "client-address", "proposal-title", "proposal-body",
-      "currency-select", "invoice-tax", "invoice-discount", "invoice-due",
-      "invoice-notes", "stamp-select", "signatory-name", "toggle-qr"
-    ].forEach((id) => {
-      $(id).addEventListener("input", renderPreview);
-      $(id).addEventListener("change", renderPreview);
-    });
-
-    // Save to Firebase Realtime DB + localStorage
-    $("save-doc-btn").onclick = async () => {
-      const doc = collectFormToDoc();
-      await TonnelDB.saveDocument(state.user.email, doc);
-      const idx = state.docs.findIndex((x) => x.id === doc.id);
-      if (idx >= 0) state.docs[idx] = doc;
-      else state.docs.push(doc);
-      state.vaultTab = doc.type;
-      document.querySelectorAll(".vault-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === doc.type));
-      renderVault();
-      alert("Saved to Tonnel Vault!");
-    };
-
-    // Table controls
-    $("add-row-btn").onclick = () => {
-      const row = {};
-      state.columns.forEach((c) => { row[c] = /unit|price/i.test(c) ? 0 : ""; });
-      state.rows.push(row);
-      renderEditorTable();
-      renderPreview();
-    };
-
-    $("add-col-btn").onclick = () => {
-      const name = prompt("New column name (e.g. Size, Color, Notes):");
-      if (!name) return;
-      state.columns.push(name.trim());
-      state.rows.forEach((r) => { r[name.trim()] = ""; });
-      renderEditorTable();
-      renderPreview();
-    };
-
-    $("remove-col-btn").onclick = () => {
-      if (state.columns.length <= 2) return alert("Keep at least 2 columns.");
-      const removed = state.columns.pop();
-      state.rows.forEach((r) => delete r[removed]);
-      renderEditorTable();
-      renderPreview();
-    };
-
-    // AI Proposal generation
-    $("ai-generate-proposal-btn").onclick = async () => {
-      const promptText = $("ai-proposal-prompt").value.trim();
-      if (!promptText) return alert("Tell Tonnel AI a little about the proposal first.");
-      const brand = TONNEL_CONFIG.brands[$("company-select").value];
-      $("ai-status").textContent = "Tonnel AI is drafting your proposal...";
-      $("ai-status").classList.remove("hidden");
-      try {
-        const text = await TonnelAI.generateProposal({
-          brand,
-          clientName: $("client-name").value.trim(),
-          promptText
-        });
-        $("proposal-body").value = text;
-        if (!$("proposal-title").value.trim()) $("proposal-title").value = `${brand.name} Proposal`;
-        $("ai-status").textContent = "Drafted by Tonnel AI.";
-        renderPreview();
-      } catch (err) {
-        $("ai-status").textContent = err.message;
-      }
-    };
-
-    $("ai-rewrite-formal-btn").onclick = async () => {
-      try {
-        $("proposal-body").value = await TonnelAI.rewriteText($("proposal-body").value, "formal");
-        renderPreview();
-      } catch (err) { alert(err.message); }
-    };
-
-    $("ai-rewrite-punchy-btn").onclick = async () => {
-      try {
-        $("proposal-body").value = await TonnelAI.rewriteText($("proposal-body").value, "punchy");
-        renderPreview();
-      } catch (err) { alert(err.message); }
-    };
-
-    // Convert Proposal -> Invoice
-    $("convert-to-invoice-btn").onclick = () => {
-      const cur = collectFormToDoc();
-      cur.type = "invoice";
-      cur.ref = cur.ref.replace("PROP", "INV");
-      if (cur.proposalTitle && !state.rows[0]?.Item) {
-        state.rows = [{ Item: cur.proposalTitle, Unit: 1, Price: 0 }];
-      }
-      applyDocToForm(cur);
-    };
-
-    // AI Invoice parser
-    $("ai-parse-invoice-btn").onclick = async () => {
-      const promptText = $("ai-invoice-prompt").value.trim();
-      if (!promptText) return alert("Enter items for Tonnel AI to parse.");
-      try {
-        const rows = await TonnelAI.parseInvoiceItems(promptText);
-        state.columns = ["Item", "Unit", "Price"];
-        state.rows = rows.ma
+/* ---------- Contact Form ---------- */
+document.getElementById("contact-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const n = document.getElementById("inq-name").value;
+  const ev = document.getElementById("inq-event").value;
+  const msg = document.getElementById("inq-msg").value;
+  window.open(
+    waUrl(`Hello ${CONFIG.brandName}!\nName: ${n}\nOccasion: ${ev}\nMessage: ${msg}`),
+    "_blank"
+  );
+});
